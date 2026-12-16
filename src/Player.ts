@@ -388,6 +388,9 @@ export class Player extends EventEmitter {
             params = params.connectParams;
         }
 
+        // a copy: the caller's params must stay reusable for a next start
+        params = { ...params };
+
         // Add initial tracks query params
         params.query = new URLSearchParams(params.query);
         if (this._audioTrack != null) {
