@@ -22,10 +22,6 @@ const RECONNECTION_TIMEOUT: number = 3000;
 
 export type PlayerError =
     /**
-     * Represents a failure to start the playback
-     */
-    | { type: 'PlayerError'; name: 'Playback start'; detail: string }
-    /**
      * Represents a {@link ConnectorError} error
      */
     | ConnectorError
@@ -402,14 +398,9 @@ export class Player extends EventEmitter {
         this._audioTrackFixed = false;
         this._videoTrackFixed = false;
         // params will be normalized in this call
-        try {
-            this._connector = new (this.Connector ||
-                (params.endPoint.startsWith('http') ? HTTPConnector : WSController))(params);
-        } catch (e) {
-            // For example ws:// from an https page. No connector yet, stop() would ignore it
-            this.onStop({ type: 'PlayerError', name: 'Playback start', detail: Util.stringify(e) });
-            return;
-        }
+        this._connector = new (this.Connector || (params.endPoint.startsWith('http') ? HTTPConnector : WSController))(
+            params
+        );
         this._connector.log = this.log.bind(this, 'Signaling:') as ILog;
         this._connector.onOpen = stream => {
             this._pollStats(); // Start polling stats
