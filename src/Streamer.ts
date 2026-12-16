@@ -15,6 +15,10 @@ import { StreamerStats } from './stats/StreamerStats';
 
 export type StreamerError =
     /**
+     * Represents a failure to start the streaming
+     */
+    | { type: 'StreamerError'; name: 'Streaming start'; detail: string }
+    /**
      * Represents a {@link ConnectorError} error
      */
     | ConnectorError
@@ -292,10 +296,14 @@ export class Streamer extends EventEmitter {
         // Connector
         let abr: ABRAbstract;
         this._videoBitrateFixed = false;
-        this._connector = new (this.Connector || (params.endPoint.startsWith('http') ? HTTPConnector : WSController))(
-            params,
-            stream
-        );
+        try {
+            this._connector = new (this.Connector ||
+                (params.endPoint.startsWith('http') ? HTTPConnector : WSController))(params, stream);
+        } catch (e) {
+            // For example ws:// from an https page. No connector yet, stop() would ignore it
+            this.onStop({ type: 'StreamerError', name: 'Streaming start', detail: Util.stringify(e) });
+            return;
+        }
 
         this._connector.log = this.log.bind(this, 'Signaling:') as ILog;
 
