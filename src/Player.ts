@@ -344,6 +344,7 @@ export class Player extends EventEmitter {
      * @param params Connection parameters or a StreamMetadata object already connected to the same end-point
      * Note that if you pass a StreamMetadata object its life-time management is fully delegated to the Player
      * @param multiBitrate Multi-bitrate implementation or MBRParams to configure the default implementation
+     * @throws if `endPoint` is missing or can't be parsed as a URL, connection failures are reported by {@link onStop}
      * @example
      * // Default start with MBR activated
      * player.start({

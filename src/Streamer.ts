@@ -285,6 +285,7 @@ export class Streamer extends EventEmitter {
      * @param stream {@link https://developer.mozilla.org/en-US/docs/Web/API/MediaStream MediaStream} instance to stream
      * @param params Connection parameters
      * @param adaptiveBitrate Adaptive bitrate implementation or ABRParams to configure the default implementation
+     * @throws if `endPoint` is missing or can't be parsed as a URL, connection failures are reported by {@link onStop}
      */
     start(stream: MediaStream, params: Connect.Params, adaptiveBitrate: ABRAbstract | ABRParams | undefined = {}) {
         this.stop();
