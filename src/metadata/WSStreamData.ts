@@ -50,6 +50,7 @@ export class WSStreamData extends EventEmitter implements IStreamData {
 
     /**
      * @override{@inheritDoc IStreamData.tracks}
+     * @throws if the browser refuses the WebSocket, `ws://` from an `https://` page for example
      */
     set tracks(tracks: Array<number>) {
         this._tracks = [...tracks];
@@ -68,6 +69,7 @@ export class WSStreamData extends EventEmitter implements IStreamData {
     private _url: string;
     /**
      * Build the stream data instance, it only connects to the server when tracks are set.
+     * @throws if `endPoint` is missing or can't be parsed as a URL
      */
     constructor(connectParams: Connect.Params) {
         super();

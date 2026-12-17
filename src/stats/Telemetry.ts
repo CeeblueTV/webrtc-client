@@ -41,6 +41,7 @@ export class Telemetry extends Loggable {
      * You must call {@link report} to start reporting metrics.
      *
      * @param url a Websocket or HTTP server URL.
+     * @throws if the URL is invalid, or is neither a WebSocket nor an HTTP one
      */
     constructor(url: string | URL) {
         super();

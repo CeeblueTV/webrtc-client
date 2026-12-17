@@ -65,11 +65,13 @@ export class WSController extends SIPConnector implements IController {
      *
      * By default, a listener channel is negotiated.
      * To create a streamer channel, pass a stream parameter.
+     * @throws if `endPoint` is missing or can't be parsed as a URL
      */
     constructor(connectParams: Connect.Params, stream?: MediaStream) {
         super(connectParams, stream);
         this._reportReceivedTimestamp = Util.time();
-        this._ws = new WebSocketReliable(Connect.buildURL(Connect.Type.WEBRTC, connectParams, 'wss'));
+        const url = Connect.buildURL(Connect.Type.WEBRTC, connectParams, 'wss');
+        this._ws = new WebSocketReliable();
         this._ws.onClose = (error?: WebSocketReliableError) => this.close(error);
         this._ws.onOpen = () => {
             this._startReportWatchdog();
@@ -83,6 +85,16 @@ export class WSController extends SIPConnector implements IController {
                 this.log(`Invalid signaling message, ${Util.stringify(e)}`).warn();
             }
         };
+        try {
+            this._ws.open(url);
+        } catch (e) {
+            // Refused by the browser, ws:// from an https page for example.
+            // Not a microtask: a restart from onStop would block the page
+            const reason = Util.stringify(e);
+            setTimeout(() =>
+                this.close({ type: 'WebSocketReliableError', name: 'Connection failed', url: url.toString(), reason })
+            );
+        }
     }
 
     /**
