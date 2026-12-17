@@ -31,6 +31,7 @@ export class HTTPConnector extends SIPConnector {
      *
      * By default, a listener channel is negotiated.
      * To create a streamer channel, give a media stream parameter
+     * @throws if `endPoint` is missing or can't be parsed as a URL
      */
     constructor(connectParams: Connect.Params, stream?: MediaStream) {
         super(connectParams, stream);

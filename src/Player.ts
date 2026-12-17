@@ -201,6 +201,7 @@ export class Player extends EventEmitter {
      * Sets the current audio track to the index provided, it can be set before calling {@link Player.start}
      * to select the initial audio track, or set after {@link Player.start} to fix track and disable MBR
      * While playing you can set it to `undefined` to activate MBR when session is controllable
+     * @throws if a track is set while playing without a controllable connector, with {@link HTTPConnector} for example
      */
     set audioTrack(idx: number | undefined) {
         this._audioTrackFixed = idx != null;
@@ -230,6 +231,7 @@ export class Player extends EventEmitter {
      * Sets the current video track to the index provided, it can be set before calling {@link Player.start}
      * to select the initial video track, or set after {@link Player.start} to fix track and disable MBR
      * While playing you can set it to `undefined` to activate MBR when session is controllable
+     * @throws if a track is set while playing without a controllable connector, with {@link HTTPConnector} for example
      */
     set videoTrack(idx: number | undefined) {
         this._videoTrackFixed = idx != null;

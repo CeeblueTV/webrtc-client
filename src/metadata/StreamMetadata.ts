@@ -105,6 +105,7 @@ export class StreamMetadata extends EventEmitter {
     /**
      * Create a new StreamMetadata instance, connects to the server using WebSocket and
      * listen to metadata events.
+     * @throws if `endPoint` is missing or can't be parsed as a URL, or if the browser refuses the WebSocket, `ws://` from an `https://` page for example
      */
     constructor(connectParams: Connect.Params) {
         super();

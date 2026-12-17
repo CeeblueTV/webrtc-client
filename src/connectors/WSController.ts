@@ -65,6 +65,7 @@ export class WSController extends SIPConnector implements IController {
      *
      * By default, a listener channel is negotiated.
      * To create a streamer channel, pass a stream parameter.
+     * @throws if `endPoint` is missing or can't be parsed as a URL
      */
     constructor(connectParams: Connect.Params, stream?: MediaStream) {
         super(connectParams, stream);

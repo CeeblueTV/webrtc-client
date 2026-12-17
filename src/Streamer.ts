@@ -156,6 +156,7 @@ export class Streamer extends EventEmitter {
      * Configure the video bitrate from the server,
      * possible only if your {@link Streamer} instance is built with a controllable connector
      * Set undefined to remove this configuration
+     * @throws if no controllable session is started
      */
     set videoBitrate(value: number | undefined) {
         if (value === this._videoBitrate) {
@@ -252,6 +253,7 @@ export class Streamer extends EventEmitter {
      * NOTE: Method can also retrieve current server values if called without arguments.
      * @param nack Waiting period before declaring a packet error
      * @param drop Waiting period before considering delayed packets as lost
+     * @throws if no controllable session is started
      */
     setRTPProps(nack?: number, drop?: number) {
         if (!this._controller) {
